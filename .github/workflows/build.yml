@@ -692,7 +692,7 @@ jobs:
         shell: bash
         run: |
           curl -sL --proto-redir '=https' https://github.com/Tracktion/pluginval/releases/download/v1.0.4/pluginval_Windows.zip -o pv.zip
-          unzip -q -o pv.zip -d pv
+          powershell -NoProfile -Command "Expand-Archive -Path pv.zip -DestinationPath pv -Force"
           PV_BIN=$(find pv -iname "*pluginval*" -name "*.exe" | head -n 1)
           VST3_PATH=$(find staging -name "*.vst3" | head -n 1)
           "$PV_BIN" --strictness-level 5 --validate-in-process --validate "$VST3_PATH"
