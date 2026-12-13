@@ -791,8 +791,7 @@ private:
         return;
       }
       EditorParts parts(*editor);
-      expect(parts.advancedToggle->getButtonText().contains(
-                 juce::String(juce::CharPointer_UTF8("\xe2\x96\xb2"))),
+      expect(parts.advancedToggle->getToggleState(),
              "Editor created with show_advanced must start with the panel "
              "open");
     }

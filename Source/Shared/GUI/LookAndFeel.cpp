@@ -228,7 +228,7 @@ void NoiseRepellentLookAndFeel::drawButtonText(
       float r = 5.0f;
       juce::Path p;
       p.addCentredArc(cx, cy, r, r, 0.0f, 0.0f,
-                      juce::MathConstants<float>::twoPi * 0.75f);
+                      juce::MathConstants<float>::twoPi * 0.75f, true);
       g.strokePath(p, juce::PathStrokeType(1.5f));
       float endAngle = juce::MathConstants<float>::twoPi * 0.75f;
       float ax = cx + r * std::sin(endAngle);
