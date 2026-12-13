@@ -18,6 +18,8 @@ jobs:
   test-linux:
     name: Test & Coverage (Linux)
     runs-on: ubuntu-24.04
+    # Tagged releases are cut only after the same suite passed on master.
+    if: ${{ !startsWith(github.ref, 'refs/tags/') }}
     steps:
       - uses: actions/checkout@v4.3.1
         with:
