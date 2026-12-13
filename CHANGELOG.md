@@ -2,6 +2,21 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.5.0] - 2026-12-13
+
+### Added
+- **Reduction Blend**: advanced-panel slider (0-100%) mapping libspecbleach's `reduction_blend`, trading single-bin precision for neighborhood-wide gating to reduce musical noise artifacts. Low-latency mode keeps only the frequency-axis blend (causal constraint). Requires libspecbleach v0.5.0.
+- **Vector UI icons**: reset and collapse glyphs are drawn as paths instead of relying on font symbol coverage, fixing missing/garbled icons on Linux hosts.
+
+### Changed
+- **Defaults**: masking depth and reduction blend now start at 50%; low-latency mode no longer overwrites masking/blend values and shows Reduction Blend in place of Masking in its advanced panel.
+- **Source layout**: plugin sources moved under `Source/Denoiser` and shared styling under `Source/Shared/GUI` to make room for sibling plugins.
+
+### Fixed
+- **Linux configure on CMake 4**: pin FreeType 2.13.3, whose predecessor declared a CMake minimum rejected by CMake 4.
+- **Reset buttons**: draw the reset arc as a new subpath so the buttons no longer show a stray diagonal streak.
+- **Visualizer and LV2**: FFT display rendering and LV2 state handling fixes.
+
 ## [0.4.1] - 2026-09-15
 
 ### Added
