@@ -18,6 +18,8 @@ jobs:
   test-linux:
     name: Test & Coverage (Linux)
     runs-on: ubuntu-24.04
+    # Tagged releases are cut only after the same suite passed on master.
+    if: ${{ !startsWith(github.ref, 'refs/tags/') }}
     steps:
       - uses: actions/checkout@v4.3.1
         with:
@@ -418,7 +420,7 @@ jobs:
             exit 1
           fi
 
-          ALLOWED_LIBS="libc\.so|libm\.so|libpthread\.so|libdl\.so|librt\.so|ld-linux|libasound\.so|libGL\.so|libX11\.so|libXext\.so|libXcursor\.so|libXinerama\.so|libXrandr\.so|libXrender\.so|libXi\.so|libfontconfig\.so|libfreetype\.so|libexpat\.so|libz\.so|libbz2\.so|libpng16\.so|libbrotli"
+          ALLOWED_LIBS="libc\.so|libm\.so|libpthread\.so|libdl\.so|librt\.so|ld-linux|libasound\.so|libGL\.so|libX11\.so|libXext\.so|libXcursor\.so|libXinerama\.so|libXrandr\.so|libXrender\.so|libXi\.so"
           HAS_ERRORS=0
 
           for PLUGIN in $PLUGINS; do
